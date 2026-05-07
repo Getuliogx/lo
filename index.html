@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homoglyph Unicode Forte</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0f0f14;
+      color: white;
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .box {
+      width: 100%;
+      max-width: 950px;
+      background: #181820;
+      border: 1px solid #30303d;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 0 35px rgba(0,0,0,.45);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 27px;
+    }
+
+    .desc {
+      color: #bdbdc9;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin: 14px 0 8px;
+      font-weight: bold;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      background: #09090d;
+      color: #fff;
+      border: 1px solid #3d3d4c;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 18px;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #9146ff;
+    }
+
+    select {
+      width: 100%;
+      background: #09090d;
+      color: #fff;
+      border: 1px solid #3d3d4c;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px;
+      background: #9146ff;
+      color: white;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #7d35df;
+    }
+
+    button.gray {
+      background: #2c2c38;
+    }
+
+    button.gray:hover {
+      background: #3b3b4a;
+    }
+
+    .info {
+      margin-top: 10px;
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .count {
+      text-align: right;
+      color: #8d8da0;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .preview {
+      background: #09090d;
+      border: 1px solid #333342;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 14px;
+      color: #cfcfe6;
+      font-size: 14px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .small-title {
+      color: #fff;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <h1>Homoglyph Unicode Forte</h1>
+
+    <div class="desc">
+      Converte texto normal para Unicode visualmente parecido usando mistura forte de Latin, Cyrillic e Greek.
+      O botão “Gerar variação” troca os caracteres por outras opções parecidas.
+    </div>
+
+    <label for="modo">Modo</label>
+    <select id="modo" onchange="converter()">
+      <option value="maximo">Máximo forte — mistura Latin + Cyrillic + Greek</option>
+      <option value="cyrGreek">Forte — Cyrillic + Greek</option>
+      <option value="cyr">Mais Cyrillic</option>
+      <option value="greek">Mais Greek</option>
+      <option value="numeros">Texto + números fortes</option>
+    </select>
+
+    <label for="entrada">Texto normal</label>
+    <textarea id="entrada" placeholder="Exemplo: Marvel - O Justiceiro (2017)" oninput="converter()"></textarea>
+    <div class="count" id="entradaCount">0 caracteres</div>
+
+    <div class="buttons">
+      <button onclick="converter()">Converter</button>
+      <button onclick="variar()">Gerar variação</button>
+      <button onclick="copiar()">Copiar convertido</button>
+      <button class="gray" onclick="limpar()">Limpar</button>
+    </div>
+
+    <label for="saida">Texto convertido</label>
+    <textarea id="saida" readonly placeholder="O texto convertido aparece aqui..."></textarea>
+    <div class="count" id="saidaCount">0 caracteres</div>
+
+    <div class="preview">
+      <div class="small-title">Exemplo de saída forte:</div>
+      <span id="exemplo">Маrνеӏ - О Ϳυѕtісеіrо (②⓪①⑦)</span>
+    </div>
+
+    <div class="info">
+      Observação: homoglyph altera os caracteres visualmente, mas não torna texto privado e não garante bloqueio de indexação.
+    </div>
+  </main>
+
+  <script>
+    let seedVaria = 0;
+
+    const mapas = {
+      maximo: {
+        "A": ["Α", "А", "Ꭺ", "ᗅ", "ꓮ"],
+        "B": ["Β", "В", "Ᏼ", "ꓐ"],
+        "C": ["С", "Ϲ", "Ꮯ", "Ⅽ", "ꓚ"],
+        "D": ["Ꭰ", "Ⅾ", "ꓓ"],
+        "E": ["Ε", "Е", "Ꭼ", "ꓰ"],
+        "F": ["Ϝ", "Ғ", "ᖴ", "ꓝ"],
+        "G": ["Ԍ", "Ꮐ", "ꓖ"],
+        "H": ["Η", "Н", "Ꮋ", "ꓧ"],
+        "I": ["Ι", "І", "Ӏ", "Ⅰ", "ꓲ"],
+        "J": ["Ј", "Ϳ", "Ꭻ", "ꓙ"],
+        "K": ["Κ", "К", "Ꮶ", "ꓗ"],
+        "L": ["Ꮮ", "Ⅼ", "ᒪ", "ꓡ"],
+        "M": ["Μ", "М", "Ꮇ", "ꓟ"],
+        "N": ["Ν", "ᑎ", "ꓠ"],
+        "O": ["Ο", "О", "Օ", "Ⲟ", "ꓳ"],
+        "P": ["Ρ", "Р", "Ꮲ", "ꓑ"],
+        "Q": ["Ԛ", "Ⴍ", "Ꝗ"],
+        "R": ["Ꭱ", "ᖇ", "ꓣ"],
+        "S": ["Ѕ", "Տ", "Ꮪ", "ꓢ"],
+        "T": ["Τ", "Т", "Ꭲ", "ꓔ"],
+        "U": ["Ս", "∪", "ꓴ"],
+        "V": ["Ѵ", "Ⅴ", "ᐯ", "ꓦ"],
+        "W": ["Ԝ", "Ꮃ", "ꓪ"],
+        "X": ["Χ", "Х", "Ⅹ", "ꓫ"],
+        "Y": ["Υ", "Ү", "Ꭹ", "ꓬ"],
+        "Z": ["Ζ", "Ꮓ", "ꓜ"],
+
+        "a": ["а", "ɑ", "α", "⍺"],
+        "b": ["Ь", "Ƅ", "Ꮟ"],
+        "c": ["с", "ϲ", "ⅽ"],
+        "d": ["ԁ", "ⅾ", "ꓒ"],
+        "e": ["е", "ҽ", "ε"],
+        "f": ["ғ", "ϝ"],
+        "g": ["ɡ", "ց"],
+        "h": ["һ", "հ"],
+        "i": ["і", "ι", "ӏ", "ⅼ"],
+        "j": ["ј", "ʝ"],
+        "k": ["κ", "к"],
+        "l": ["ӏ", "ⅼ", "Ɩ", "Ι"],
+        "m": ["м", "ⅿ"],
+        "n": ["ո", "п", "η"],
+        "o": ["о", "ο", "օ", "ⲟ"],
+        "p": ["р", "ρ"],
+        "q": ["ԛ", "զ"],
+        "r": ["г", "ᴦ"],
+        "s": ["ѕ", "ꜱ"],
+        "t": ["т", "τ"],
+        "u": ["υ", "ս"],
+        "v": ["ν", "ѵ"],
+        "w": ["ԝ", "ω"],
+        "x": ["х", "χ"],
+        "y": ["у", "γ"],
+        "z": ["ᴢ", "ζ"],
+
+        "0": ["О", "Ο", "Օ", "𝟢", "⓪"],
+        "1": ["І", "Ӏ", "Ι", "ⅼ", "①"],
+        "2": ["ƻ", "②", "𝟤"],
+        "3": ["З", "Ɛ", "③", "𝟥"],
+        "4": ["Ч", "④", "𝟦"],
+        "5": ["Ѕ", "Ƽ", "⑤", "𝟧"],
+        "6": ["б", "⑥", "𝟨"],
+        "7": ["Τ", "⑦", "𝟩"],
+        "8": ["В", "Β", "⑧", "𝟪"],
+        "9": ["Ԍ", "⑨", "𝟫"]
+      },
+
+      cyrGreek: {
+        "A": ["Α", "А"],
+        "B": ["Β", "В"],
+        "C": ["С", "Ϲ"],
+        "E": ["Ε", "Е"],
+        "F": ["Ϝ", "Ғ"],
+        "H": ["Η", "Н"],
+        "I": ["Ι", "І", "Ӏ"],
+        "J": ["Ј", "Ϳ"],
+        "K": ["Κ", "К"],
+        "M": ["Μ", "М"],
+        "N": ["Ν"],
+        "O": ["Ο", "О"],
+        "P": ["Ρ", "Р"],
+        "S": ["Ѕ"],
+        "T": ["Τ", "Т"],
+        "U": ["Ս"],
+        "V": ["Ѵ"],
+        "X": ["Χ", "Х"],
+        "Y": ["Υ", "Ү"],
+        "Z": ["Ζ"],
+
+        "a": ["а", "α"],
+        "c": ["с", "ϲ"],
+        "e": ["е", "ε"],
+        "i": ["і", "ι", "ӏ"],
+        "j": ["ј"],
+        "k": ["κ", "к"],
+        "l": ["ӏ"],
+        "m": ["м"],
+        "n": ["η", "п"],
+        "o": ["о", "ο"],
+        "p": ["р", "ρ"],
+        "r": ["г"],
+        "s": ["ѕ"],
+        "t": ["т", "τ"],
+        "u": ["υ"],
+        "v": ["ν", "ѵ"],
+        "x": ["х", "χ"],
+        "y": ["у", "γ"],
+        "z": ["ζ"],
+
+        "0": ["О", "Ο"],
+        "1": ["І", "Ι", "Ӏ"],
+        "3": ["З"],
+        "5": ["Ѕ"],
+        "7": ["Τ"],
+        "8": ["В", "Β"]
+      },
+
+      cyr: {
+        "A": ["А"],
+        "B": ["В"],
+        "C": ["С"],
+        "E": ["Е"],
+        "H": ["Н"],
+        "I": ["І", "Ӏ"],
+        "J": ["Ј"],
+        "K": ["К"],
+        "M": ["М"],
+        "O": ["О"],
+        "P": ["Р"],
+        "S": ["Ѕ"],
+        "T": ["Т"],
+        "U": ["Ս"],
+        "V": ["Ѵ"],
+        "X": ["Х"],
+        "Y": ["Ү"],
+
+        "a": ["а"],
+        "c": ["с"],
+        "e": ["е"],
+        "i": ["і", "ӏ"],
+        "j": ["ј"],
+        "k": ["к"],
+        "l": ["ӏ"],
+        "m": ["м"],
+        "n": ["п"],
+        "o": ["о"],
+        "p": ["р"],
+        "r": ["г"],
+        "s": ["ѕ"],
+        "t": ["т"],
+        "u": ["ս"],
+        "v": ["ѵ"],
+        "x": ["х"],
+        "y": ["у"],
+
+        "0": ["О"],
+        "1": ["І", "Ӏ"],
+        "3": ["З"],
+        "5": ["Ѕ"],
+        "8": ["В"]
+      },
+
+      greek: {
+        "A": ["Α"],
+        "B": ["Β"],
+        "C": ["Ϲ"],
+        "E": ["Ε"],
+        "F": ["Ϝ"],
+        "H": ["Η"],
+        "I": ["Ι"],
+        "J": ["Ϳ"],
+        "K": ["Κ"],
+        "M": ["Μ"],
+        "N": ["Ν"],
+        "O": ["Ο"],
+        "P": ["Ρ"],
+        "T": ["Τ"],
+        "X": ["Χ"],
+        "Y": ["Υ"],
+        "Z": ["Ζ"],
+
+        "a": ["α"],
+        "c": ["ϲ"],
+        "e": ["ε"],
+        "i": ["ι"],
+        "k": ["κ"],
+        "n": ["η"],
+        "o": ["ο"],
+        "p": ["ρ"],
+        "t": ["τ"],
+        "u": ["υ"],
+        "v": ["ν"],
+        "x": ["χ"],
+        "y": ["γ"],
+        "z": ["ζ"],
+
+        "0": ["Ο"],
+        "1": ["Ι"],
+        "7": ["Τ"],
+        "8": ["Β"]
+      },
+
+      numeros: {
+        "A": ["Α", "А", "Ꭺ"],
+        "B": ["Β", "В"],
+        "C": ["С", "Ϲ"],
+        "E": ["Ε", "Е"],
+        "H": ["Η", "Н"],
+        "I": ["Ι", "І", "Ӏ"],
+        "J": ["Ј", "Ϳ"],
+        "K": ["Κ", "К"],
+        "M": ["Μ", "М"],
+        "O": ["Ο", "О"],
+        "P": ["Ρ", "Р"],
+        "S": ["Ѕ"],
+        "T": ["Τ", "Т"],
+        "X": ["Χ", "Х"],
+        "Y": ["Υ", "Ү"],
+
+        "a": ["а", "α"],
+        "c": ["с", "ϲ"],
+        "e": ["е", "ε"],
+        "i": ["і", "ι"],
+        "l": ["ӏ", "ⅼ"],
+        "o": ["о", "ο"],
+        "p": ["р", "ρ"],
+        "s": ["ѕ"],
+        "u": ["υ"],
+        "v": ["ν"],
+        "x": ["х", "χ"],
+        "y": ["у", "γ"],
+
+        "0": ["𝟢", "𝟘", "⓪", "О", "Ο"],
+        "1": ["𝟣", "𝟙", "①", "І", "Ι", "Ӏ"],
+        "2": ["𝟤", "𝟚", "②", "ƻ"],
+        "3": ["𝟥", "𝟛", "③", "З", "Ɛ"],
+        "4": ["𝟦", "𝟜", "④", "Ч"],
+        "5": ["𝟧", "𝟝", "⑤", "Ѕ"],
+        "6": ["𝟨", "𝟞", "⑥", "б"],
+        "7": ["𝟩", "𝟟", "⑦", "Τ"],
+        "8": ["𝟪", "𝟠", "⑧", "В", "Β"],
+        "9": ["𝟫", "𝟡", "⑨", "Ԍ"]
+      }
+    };
+
+    function escolher(lista, index) {
+      const pos = Math.abs((index + seedVaria) % lista.length);
+      return lista[pos];
+    }
+
+    function converter() {
+      const entrada = document.getElementById("entrada").value;
+      const modo = document.getElementById("modo").value;
+      const mapa = mapas[modo];
+
+      let saida = "";
+
+      for (let i = 0; i < entrada.length; i++) {
+        const char = entrada[i];
+
+        if (mapa[char]) {
+          saida += escolher(mapa[char], i + char.charCodeAt(0));
+        } else {
+          saida += char;
+        }
+      }
+
+      document.getElementById("saida").value = saida;
+      document.getElementById("entradaCount").textContent = entrada.length + " caracteres";
+      document.getElementById("saidaCount").textContent = [...saida].length + " caracteres";
+    }
+
+    function variar() {
+      seedVaria++;
+      converter();
+    }
+
+    async function copiar() {
+      const saida = document.getElementById("saida").value;
+
+      if (!saida.trim()) {
+        alert("Nada para copiar.");
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(saida);
+        alert("Texto convertido copiado.");
+      } catch (e) {
+        const campo = document.getElementById("saida");
+        campo.select();
+        document.execCommand("copy");
+        alert("Texto convertido copiado.");
+      }
+    }
+
+    function limpar() {
+      document.getElementById("entrada").value = "";
+      document.getElementById("saida").value = "";
+      document.getElementById("entradaCount").textContent = "0 caracteres";
+      document.getElementById("saidaCount").textContent = "0 caracteres";
+    }
+
+    converter();
+  </script>
+</body>
+</html>
