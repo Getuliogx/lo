@@ -1,8 +1,5 @@
 # lo
 
-Gerador de homoglifos visuais de alta precisão.
+Conversor de texto sem homóglifos e sem imagem.
 
-- Não usa zero-width, TAGs ou outros caracteres invisíveis.
-- Não usa letras circuladas ou números decorativos.
-- Mantém apenas substituições visuais próximas entre Latin/Cyrillic/Greek.
-- Letras acentuadas mantêm o acento original e trocam somente a base quando há alternativa visual segura.
+O texto é armazenado com cada palavra em ordem lógica inversa e controles Unicode bidi para manter a leitura visual na ordem normal.

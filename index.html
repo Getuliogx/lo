@@ -2,322 +2,173 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Homoglyph Visual Preciso</title>
-
+  <title>Texto visual normal — ordem lógica alterada</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      background: #0f0f14;
-      color: white;
-      font-family: Arial, Helvetica, sans-serif;
-      padding: 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      margin: 0; min-height: 100vh; background: #0f0f14; color: #fff;
+      font-family: Arial, Helvetica, sans-serif; padding: 20px;
+      display: flex; justify-content: center; align-items: center;
     }
-
     .box {
-      width: 100%;
-      max-width: 950px;
-      background: #181820;
-      border: 1px solid #30303d;
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 0 35px rgba(0,0,0,.45);
+      width: 100%; max-width: 950px; background: #181820; border: 1px solid #30303d;
+      border-radius: 18px; padding: 22px; box-shadow: 0 0 35px rgba(0,0,0,.45);
     }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 27px;
-    }
-
-    .desc {
-      color: #bdbdc9;
-      font-size: 14px;
-      line-height: 1.5;
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      margin: 14px 0 8px;
-      font-weight: bold;
-    }
-
+    h1 { margin: 0 0 8px; font-size: 27px; }
+    .desc, .info { color: #bdbdc9; font-size: 14px; line-height: 1.5; }
+    .desc { margin-bottom: 18px; }
+    label { display: block; margin: 14px 0 8px; font-weight: bold; }
     textarea {
-      width: 100%;
-      min-height: 150px;
-      background: #09090d;
-      color: #fff;
-      border: 1px solid #3d3d4c;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 18px;
-      resize: vertical;
-      outline: none;
+      width: 100%; min-height: 150px; background: #09090d; color: #fff;
+      border: 1px solid #3d3d4c; border-radius: 12px; padding: 14px;
+      font: 18px Arial, Helvetica, sans-serif; line-height: 1.45; resize: vertical; outline: none;
+      unicode-bidi: plaintext;
     }
-
-    textarea:focus {
-      border-color: #9146ff;
-    }
-
-    select {
-      width: 100%;
-      background: #09090d;
-      color: #fff;
-      border: 1px solid #3d3d4c;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 15px;
-      outline: none;
-    }
-
+    textarea:focus { border-color: #9146ff; }
     .buttons {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px; margin-top: 14px;
     }
-
     button {
-      border: 0;
-      border-radius: 12px;
-      padding: 12px;
-      background: #9146ff;
-      color: white;
-      cursor: pointer;
-      font-size: 15px;
-      font-weight: bold;
+      border: 0; border-radius: 12px; padding: 12px; background: #9146ff;
+      color: #fff; cursor: pointer; font-size: 15px; font-weight: bold;
     }
-
-    button:hover {
-      background: #7d35df;
-    }
-
-    button.gray {
-      background: #2c2c38;
-    }
-
-    button.gray:hover {
-      background: #3b3b4a;
-    }
-
-    .info {
-      margin-top: 10px;
-      color: #aaa;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-
-    .count {
-      text-align: right;
-      color: #8d8da0;
-      font-size: 13px;
-      margin-top: 6px;
-    }
-
-    .preview {
-      background: #09090d;
-      border: 1px solid #333342;
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 14px;
-      color: #cfcfe6;
-      font-size: 14px;
-      line-height: 1.5;
-      word-break: break-word;
-    }
-
-    .small-title {
-      color: #fff;
-      font-weight: bold;
-      margin-bottom: 6px;
-    }
+    button:hover { background: #7d35df; }
+    button.gray { background: #2c2c38; }
+    button.gray:hover { background: #3b3b4a; }
+    .count { text-align: right; color: #8d8da0; font-size: 13px; margin-top: 6px; }
+    .info { margin-top: 14px; }
+    .ok { color: #8ee59c; }
   </style>
 </head>
 <body>
   <main class="box">
-    <h1>Homoglyph Visual Preciso</h1>
-
+    <h1>Texto normal sem letras trocadas</h1>
     <div class="desc">
-      Troca somente letras por homoglifos de outro alfabeto que continuam visualmente muito próximos.
-      Não usa caracteres invisíveis, TAG, zero-width, letras circuladas ou números decorativos.
+      A saída continua sendo <strong>texto copiável</strong>. Não usa letras gregas, cirílicas,
+      símbolos parecidos, fonte especial nem imagem. As próprias letras são reorganizadas internamente
+      e exibidas novamente na ordem visual correta.
     </div>
 
-    <label for="modo">Precisão visual</label>
-    <select id="modo" onchange="converter()">
-      <option value="seguro">Máxima — só substituições praticamente idênticas</option>
-      <option value="forte">Forte — acrescenta poucas substituições ainda muito parecidas</option>
-    </select>
-
     <label for="entrada">Texto normal</label>
-    <textarea id="entrada" placeholder="Exemplo: Marvel - O Justiceiro (2017)" oninput="converter()"></textarea>
+    <textarea id="entrada" placeholder="Exemplo: Marvel - O Justiceiro (2017)" spellcheck="false"></textarea>
     <div class="count" id="entradaCount">0 caracteres</div>
 
     <div class="buttons">
-      <button onclick="converter()">Converter</button>
-      <button onclick="variar()">Gerar variação</button>
-      <button onclick="copiar()">Copiar convertido</button>
-      <button class="gray" onclick="limpar()">Limpar</button>
+      <button id="converterBtn" type="button">Converter</button>
+      <button id="copiarBtn" type="button">Copiar convertido</button>
+      <button id="testarBtn" type="button">Testar busca exata</button>
+      <button id="limparBtn" class="gray" type="button">Limpar</button>
     </div>
 
     <label for="saida">Texto convertido</label>
     <textarea id="saida" readonly spellcheck="false" placeholder="O texto convertido aparece aqui..."></textarea>
     <div class="count" id="saidaCount">0 caracteres</div>
 
-    <div class="preview">
-      <div class="small-title">Prévia</div>
-      <span id="exemplo">Cole ou digite um texto acima.</span>
-    </div>
-
-    <div class="info" id="diagnostico">
-      Sem caracteres invisíveis. O teste aparece depois da conversão.
+    <div class="info" id="status">
+      A aparência usa as mesmas letras digitadas. A sequência lógica, porém, não contém as palavras na ordem normal.
     </div>
   </main>
 
   <script>
-    let seedVaria = 0;
+    const RLO = "\u202E"; // Right-to-Left Override
+    const PDF = "\u202C"; // Pop Directional Formatting
 
-    // Somente caracteres VISÍVEIS e realmente diferentes em Unicode.
-    // A seleção "seguro" evita os homoglifos que costumam ficar estranhos em fontes comuns.
-    const mapas = {
-      seguro: {
-        "A": ["А", "Α"], "B": ["В", "Β"], "C": ["С", "Ϲ"],
-        "E": ["Е", "Ε"], "H": ["Н", "Η"], "I": ["І", "Ι"],
-        "J": ["Ј"], "K": ["К", "Κ"], "M": ["М", "Μ"],
-        "N": ["Ν"], "O": ["О", "Ο"], "P": ["Р", "Ρ"],
-        "S": ["Ѕ"], "T": ["Т", "Τ"], "X": ["Х", "Χ"],
-        "Y": ["Υ"], "Z": ["Ζ"],
+    const entrada = document.getElementById("entrada");
+    const saida = document.getElementById("saida");
+    const entradaCount = document.getElementById("entradaCount");
+    const saidaCount = document.getElementById("saidaCount");
+    const status = document.getElementById("status");
 
-        "a": ["а"], "c": ["с"], "e": ["е"], "i": ["і"],
-        "j": ["ј"], "o": ["о"], "p": ["р"], "s": ["ѕ"],
-        "x": ["х"], "y": ["у"]
-      },
-
-      forte: {
-        "A": ["А", "Α"], "B": ["В", "Β"], "C": ["С", "Ϲ"],
-        "E": ["Е", "Ε"], "H": ["Н", "Η"], "I": ["І", "Ι"],
-        "J": ["Ј"], "K": ["К", "Κ"], "M": ["М", "Μ"],
-        "N": ["Ν"], "O": ["О", "Ο"], "P": ["Р", "Ρ"],
-        "S": ["Ѕ"], "T": ["Т", "Τ"], "X": ["Х", "Χ"],
-        "Y": ["Υ"], "Z": ["Ζ"],
-
-        "a": ["а", "α"], "c": ["с", "ϲ"], "e": ["е"],
-        "i": ["і"], "j": ["ј"], "k": ["κ"], "o": ["о", "ο"],
-        "p": ["р", "ρ"], "s": ["ѕ"], "t": ["τ"], "u": ["υ"],
-        "v": ["ѵ"], "x": ["х", "χ"], "y": ["у"]
+    function graphemes(texto) {
+      if (typeof Intl !== "undefined" && Intl.Segmenter) {
+        const segmenter = new Intl.Segmenter("pt-BR", { granularity: "grapheme" });
+        return Array.from(segmenter.segment(texto), x => x.segment);
       }
-    };
-
-    // Letras acentuadas são decompostas apenas para trocar a LETRA-base por um
-    // homoglyph visível. O acento continua sendo o mesmo acento do texto original.
-    function decomporCaractere(ch) {
-      const nfd = ch.normalize("NFD");
-      const partes = [...nfd];
-      if (partes.length > 1 && /^[A-Za-z]$/.test(partes[0])) {
-        return { base: partes[0], marcas: partes.slice(1).join("") };
-      }
-      return { base: ch, marcas: "" };
+      return Array.from(texto);
     }
 
-    function escolher(lista, pos) {
-      return lista[Math.abs(pos + seedVaria) % lista.length];
+    function inverterToken(token) {
+      return graphemes(token.normalize("NFC")).reverse().join("");
     }
 
-    function converterTexto(texto, modo) {
-      const mapa = mapas[modo] || mapas.seguro;
-      const chars = [...texto];
-      let out = "";
-      let trocas = 0;
+    function converterTexto(texto) {
+      const normal = texto.normalize("NFC");
+      // Cada sequência de letras/números é armazenada ao contrário e recebe
+      // uma diretiva bidi que a faz aparecer visualmente na ordem original.
+      return normal.replace(/[\p{L}\p{M}\p{N}]+/gu, token => {
+        if (graphemes(token).length < 2) return token;
+        return RLO + inverterToken(token) + PDF;
+      });
+    }
 
-      for (let i = 0; i < chars.length; i++) {
-        const original = chars[i];
-        const { base, marcas } = decomporCaractere(original);
-        const opcoes = mapa[base];
-
-        if (opcoes) {
-          out += escolher(opcoes, i + base.codePointAt(0)) + marcas;
-          trocas++;
-        } else {
-          out += original;
-        }
-      }
-
-      return { out, trocas };
+    function atualizarContagem() {
+      entradaCount.textContent = graphemes(entrada.value).length + " caracteres";
+      // Não conta os dois controles bidi adicionados por token.
+      const limpo = saida.value.replace(/[\u202E\u202C]/g, "");
+      saidaCount.textContent = graphemes(limpo).length + " caracteres visíveis";
     }
 
     function converter() {
-      const entrada = document.getElementById("entrada").value;
-      const modo = document.getElementById("modo").value;
-      const { out: saida, trocas } = converterTexto(entrada, modo);
-
-      document.getElementById("saida").value = saida;
-      document.getElementById("entradaCount").textContent = [...entrada].length + " caracteres";
-      document.getElementById("saidaCount").textContent = [...saida].length + " caracteres";
-      document.getElementById("exemplo").textContent = saida || "Cole ou digite um texto acima.";
-
-      if (!entrada) {
-        document.getElementById("diagnostico").textContent =
-          "Sem caracteres invisíveis. O teste aparece depois da conversão.";
-        return;
-      }
-
-      const literalDiferente = entrada !== saida;
-      const nfcDiferente = entrada.normalize("NFC") !== saida.normalize("NFC");
-      const nfkcDiferente = entrada.normalize("NFKC") !== saida.normalize("NFKC");
-      const percentual = [...entrada].length ? Math.round((trocas / [...entrada].length) * 100) : 0;
-
-      document.getElementById("diagnostico").innerHTML =
-        "<b>Teste:</b> " + trocas + " letras trocadas (" + percentual + "% do texto total). " +
-        "Sequência literal original: <b>" + (literalDiferente ? "QUEBRADA" : "IGUAL") + "</b>. " +
-        "Depois de NFC: <b>" + (nfcDiferente ? "CONTINUA QUEBRADA" : "IGUAL") + "</b>. " +
-        "Depois de NFKC: <b>" + (nfkcDiferente ? "CONTINUA QUEBRADA" : "IGUAL") + "</b>. " +
-        "<b>Nenhum caractere invisível é inserido.</b>";
-    }
-
-    function variar() {
-      seedVaria++;
-      converter();
+      saida.value = converterTexto(entrada.value);
+      atualizarContagem();
+      status.className = "info";
+      status.textContent = "Convertido como texto: mesmas letras visíveis, sem homóglifos e sem imagem.";
     }
 
     async function copiar() {
-      const saida = document.getElementById("saida").value;
-      if (!saida.trim()) {
-        alert("Nada para copiar.");
+      if (!saida.value) converter();
+      if (!saida.value) {
+        status.className = "info";
+        status.textContent = "Digite algum texto primeiro.";
         return;
       }
       try {
-        await navigator.clipboard.writeText(saida);
-        alert("Texto convertido copiado.");
-      } catch (e) {
-        const campo = document.getElementById("saida");
-        campo.select();
+        await navigator.clipboard.writeText(saida.value);
+      } catch (_) {
+        saida.focus();
+        saida.select();
         document.execCommand("copy");
-        alert("Texto convertido copiado.");
+        window.getSelection()?.removeAllRanges();
       }
+      status.className = "info ok";
+      status.textContent = "Texto convertido copiado.";
+    }
+
+    function testarBusca() {
+      if (!entrada.value) {
+        status.className = "info";
+        status.textContent = "Digite algum texto primeiro.";
+        return;
+      }
+      if (!saida.value) converter();
+      const termo = entrada.value.normalize("NFC");
+      const encontrado = saida.value.includes(termo);
+      status.className = "info " + (encontrado ? "" : "ok");
+      status.textContent = encontrado
+        ? "A frase original ainda foi encontrada na sequência lógica."
+        : "Teste OK: a frase original exata não existe na sequência lógica do texto convertido.";
     }
 
     function limpar() {
-      document.getElementById("entrada").value = "";
-      document.getElementById("saida").value = "";
-      document.getElementById("entradaCount").textContent = "0 caracteres";
-      document.getElementById("saidaCount").textContent = "0 caracteres";
-      document.getElementById("exemplo").textContent = "Cole ou digite um texto acima.";
-      document.getElementById("diagnostico").textContent =
-        "Sem caracteres invisíveis. O teste aparece depois da conversão.";
+      entrada.value = "";
+      saida.value = "";
+      atualizarContagem();
+      status.className = "info";
+      status.textContent = "A aparência usa as mesmas letras digitadas. A sequência lógica, porém, não contém as palavras na ordem normal.";
+      entrada.focus();
     }
 
-    converter();
+    entrada.addEventListener("input", converter);
+    document.getElementById("converterBtn").addEventListener("click", converter);
+    document.getElementById("copiarBtn").addEventListener("click", copiar);
+    document.getElementById("testarBtn").addEventListener("click", testarBusca);
+    document.getElementById("limparBtn").addEventListener("click", limpar);
+
+    atualizarContagem();
   </script>
 </body>
 </html>
