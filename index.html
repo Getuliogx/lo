@@ -7,7 +7,7 @@
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Homoglyph Unicode Forte</title>
+  <title>Texto Invisível Forte</title>
 
   <style>
     * {
@@ -147,20 +147,18 @@
 </head>
 <body>
   <main class="box">
-    <h1>Homoglyph Unicode Forte</h1>
+    <h1>Texto Invisível Forte</h1>
 
     <div class="desc">
-      Converte texto normal para Unicode visualmente parecido usando mistura forte de Latin, Cyrillic e Greek.
-      O botão “Gerar variação” troca os caracteres por outras opções parecidas.
+      Mantém todas as letras, números, acentos e símbolos exatamente como foram digitados.
+      A proteção é feita apenas com caracteres Unicode invisíveis entre os caracteres visíveis.
     </div>
 
     <label for="modo">Modo</label>
     <select id="modo" onchange="converter()">
-      <option value="maximo">Máximo forte — mistura Latin + Cyrillic + Greek</option>
-      <option value="cyrGreek">Forte — Cyrillic + Greek</option>
-      <option value="cyr">Mais Cyrillic</option>
-      <option value="greek">Mais Greek</option>
-      <option value="numeros">Texto + números fortes</option>
+      <option value="forte">Invisível forte — melhor equilíbrio</option>
+      <option value="maximo">Invisível máximo — mais separadores</option>
+      <option value="compatibilidade">Compatibilidade — usa apenas Word Joiner</option>
     </select>
 
     <label for="entrada">Texto normal</label>
@@ -176,292 +174,78 @@
 
     <label for="saida">Texto convertido</label>
     <textarea id="saida" readonly placeholder="O texto convertido aparece aqui..."></textarea>
-    <div class="count" id="saidaCount">0 caracteres</div>
+    <div class="count" id="saidaCount">0 caracteres visíveis</div>
 
     <div class="preview">
-      <div class="small-title">Exemplo de saída forte:</div>
-      <span id="exemplo">Маrνеӏ - О Ϳυѕtісеіrо (②⓪①⑦)</span>
+      <div class="small-title">Visualização:</div>
+      <span id="exemplo">Marvel - O Justiceiro (2017)</span>
     </div>
 
     <div class="info">
-      Observação: homoglyph altera os caracteres visualmente, mas não torna texto privado e não garante bloqueio de indexação.
+      O texto visível não é trocado por letras gregas/cirílicas. Por isso ele continua com a mesma aparência do original.
     </div>
   </main>
 
   <script>
     let seedVaria = 0;
 
-    const mapas = {
-      maximo: {
-        "A": ["Α", "А", "Ꭺ", "ᗅ", "ꓮ"],
-        "B": ["Β", "В", "Ᏼ", "ꓐ"],
-        "C": ["С", "Ϲ", "Ꮯ", "Ⅽ", "ꓚ"],
-        "D": ["Ꭰ", "Ⅾ", "ꓓ"],
-        "E": ["Ε", "Е", "Ꭼ", "ꓰ"],
-        "F": ["Ϝ", "Ғ", "ᖴ", "ꓝ"],
-        "G": ["Ԍ", "Ꮐ", "ꓖ"],
-        "H": ["Η", "Н", "Ꮋ", "ꓧ"],
-        "I": ["Ι", "І", "Ӏ", "Ⅰ", "ꓲ"],
-        "J": ["Ј", "Ϳ", "Ꭻ", "ꓙ"],
-        "K": ["Κ", "К", "Ꮶ", "ꓗ"],
-        "L": ["Ꮮ", "Ⅼ", "ᒪ", "ꓡ"],
-        "M": ["Μ", "М", "Ꮇ", "ꓟ"],
-        "N": ["Ν", "ᑎ", "ꓠ"],
-        "O": ["Ο", "О", "Օ", "Ⲟ", "ꓳ"],
-        "P": ["Ρ", "Р", "Ꮲ", "ꓑ"],
-        "Q": ["Ԛ", "Ⴍ", "Ꝗ"],
-        "R": ["Ꭱ", "ᖇ", "ꓣ"],
-        "S": ["Ѕ", "Տ", "Ꮪ", "ꓢ"],
-        "T": ["Τ", "Т", "Ꭲ", "ꓔ"],
-        "U": ["Ս", "∪", "ꓴ"],
-        "V": ["Ѵ", "Ⅴ", "ᐯ", "ꓦ"],
-        "W": ["Ԝ", "Ꮃ", "ꓪ"],
-        "X": ["Χ", "Х", "Ⅹ", "ꓫ"],
-        "Y": ["Υ", "Ү", "Ꭹ", "ꓬ"],
-        "Z": ["Ζ", "Ꮓ", "ꓜ"],
-
-        "a": ["а", "ɑ", "α", "⍺"],
-        "b": ["Ь", "Ƅ", "Ꮟ"],
-        "c": ["с", "ϲ", "ⅽ"],
-        "d": ["ԁ", "ⅾ", "ꓒ"],
-        "e": ["е", "ҽ", "ε"],
-        "f": ["ғ", "ϝ"],
-        "g": ["ɡ", "ց"],
-        "h": ["һ", "հ"],
-        "i": ["і", "ι", "ӏ", "ⅼ"],
-        "j": ["ј", "ʝ"],
-        "k": ["κ", "к"],
-        "l": ["ӏ", "ⅼ", "Ɩ", "Ι"],
-        "m": ["м", "ⅿ"],
-        "n": ["ո", "п", "η"],
-        "o": ["о", "ο", "օ", "ⲟ"],
-        "p": ["р", "ρ"],
-        "q": ["ԛ", "զ"],
-        "r": ["г", "ᴦ"],
-        "s": ["ѕ", "ꜱ"],
-        "t": ["т", "τ"],
-        "u": ["υ", "ս"],
-        "v": ["ν", "ѵ"],
-        "w": ["ԝ", "ω"],
-        "x": ["х", "χ"],
-        "y": ["у", "γ"],
-        "z": ["ᴢ", "ζ"],
-
-        "0": ["О", "Ο", "Օ", "𝟢", "⓪"],
-        "1": ["І", "Ӏ", "Ι", "ⅼ", "①"],
-        "2": ["ƻ", "②", "𝟤"],
-        "3": ["З", "Ɛ", "③", "𝟥"],
-        "4": ["Ч", "④", "𝟦"],
-        "5": ["Ѕ", "Ƽ", "⑤", "𝟧"],
-        "6": ["б", "⑥", "𝟨"],
-        "7": ["Τ", "⑦", "𝟩"],
-        "8": ["В", "Β", "⑧", "𝟪"],
-        "9": ["Ԍ", "⑨", "𝟫"]
-      },
-
-      cyrGreek: {
-        "A": ["Α", "А"],
-        "B": ["Β", "В"],
-        "C": ["С", "Ϲ"],
-        "E": ["Ε", "Е"],
-        "F": ["Ϝ", "Ғ"],
-        "H": ["Η", "Н"],
-        "I": ["Ι", "І", "Ӏ"],
-        "J": ["Ј", "Ϳ"],
-        "K": ["Κ", "К"],
-        "M": ["Μ", "М"],
-        "N": ["Ν"],
-        "O": ["Ο", "О"],
-        "P": ["Ρ", "Р"],
-        "S": ["Ѕ"],
-        "T": ["Τ", "Т"],
-        "U": ["Ս"],
-        "V": ["Ѵ"],
-        "X": ["Χ", "Х"],
-        "Y": ["Υ", "Ү"],
-        "Z": ["Ζ"],
-
-        "a": ["а", "α"],
-        "c": ["с", "ϲ"],
-        "e": ["е", "ε"],
-        "i": ["і", "ι", "ӏ"],
-        "j": ["ј"],
-        "k": ["κ", "к"],
-        "l": ["ӏ"],
-        "m": ["м"],
-        "n": ["η", "п"],
-        "o": ["о", "ο"],
-        "p": ["р", "ρ"],
-        "r": ["г"],
-        "s": ["ѕ"],
-        "t": ["т", "τ"],
-        "u": ["υ"],
-        "v": ["ν", "ѵ"],
-        "x": ["х", "χ"],
-        "y": ["у", "γ"],
-        "z": ["ζ"],
-
-        "0": ["О", "Ο"],
-        "1": ["І", "Ι", "Ӏ"],
-        "3": ["З"],
-        "5": ["Ѕ"],
-        "7": ["Τ"],
-        "8": ["В", "Β"]
-      },
-
-      cyr: {
-        "A": ["А"],
-        "B": ["В"],
-        "C": ["С"],
-        "E": ["Е"],
-        "H": ["Н"],
-        "I": ["І", "Ӏ"],
-        "J": ["Ј"],
-        "K": ["К"],
-        "M": ["М"],
-        "O": ["О"],
-        "P": ["Р"],
-        "S": ["Ѕ"],
-        "T": ["Т"],
-        "U": ["Ս"],
-        "V": ["Ѵ"],
-        "X": ["Х"],
-        "Y": ["Ү"],
-
-        "a": ["а"],
-        "c": ["с"],
-        "e": ["е"],
-        "i": ["і", "ӏ"],
-        "j": ["ј"],
-        "k": ["к"],
-        "l": ["ӏ"],
-        "m": ["м"],
-        "n": ["п"],
-        "o": ["о"],
-        "p": ["р"],
-        "r": ["г"],
-        "s": ["ѕ"],
-        "t": ["т"],
-        "u": ["ս"],
-        "v": ["ѵ"],
-        "x": ["х"],
-        "y": ["у"],
-
-        "0": ["О"],
-        "1": ["І", "Ӏ"],
-        "3": ["З"],
-        "5": ["Ѕ"],
-        "8": ["В"]
-      },
-
-      greek: {
-        "A": ["Α"],
-        "B": ["Β"],
-        "C": ["Ϲ"],
-        "E": ["Ε"],
-        "F": ["Ϝ"],
-        "H": ["Η"],
-        "I": ["Ι"],
-        "J": ["Ϳ"],
-        "K": ["Κ"],
-        "M": ["Μ"],
-        "N": ["Ν"],
-        "O": ["Ο"],
-        "P": ["Ρ"],
-        "T": ["Τ"],
-        "X": ["Χ"],
-        "Y": ["Υ"],
-        "Z": ["Ζ"],
-
-        "a": ["α"],
-        "c": ["ϲ"],
-        "e": ["ε"],
-        "i": ["ι"],
-        "k": ["κ"],
-        "n": ["η"],
-        "o": ["ο"],
-        "p": ["ρ"],
-        "t": ["τ"],
-        "u": ["υ"],
-        "v": ["ν"],
-        "x": ["χ"],
-        "y": ["γ"],
-        "z": ["ζ"],
-
-        "0": ["Ο"],
-        "1": ["Ι"],
-        "7": ["Τ"],
-        "8": ["Β"]
-      },
-
-      numeros: {
-        "A": ["Α", "А", "Ꭺ"],
-        "B": ["Β", "В"],
-        "C": ["С", "Ϲ"],
-        "E": ["Ε", "Е"],
-        "H": ["Η", "Н"],
-        "I": ["Ι", "І", "Ӏ"],
-        "J": ["Ј", "Ϳ"],
-        "K": ["Κ", "К"],
-        "M": ["Μ", "М"],
-        "O": ["Ο", "О"],
-        "P": ["Ρ", "Р"],
-        "S": ["Ѕ"],
-        "T": ["Τ", "Т"],
-        "X": ["Χ", "Х"],
-        "Y": ["Υ", "Ү"],
-
-        "a": ["а", "α"],
-        "c": ["с", "ϲ"],
-        "e": ["е", "ε"],
-        "i": ["і", "ι"],
-        "l": ["ӏ", "ⅼ"],
-        "o": ["о", "ο"],
-        "p": ["р", "ρ"],
-        "s": ["ѕ"],
-        "u": ["υ"],
-        "v": ["ν"],
-        "x": ["х", "χ"],
-        "y": ["у", "γ"],
-
-        "0": ["𝟢", "𝟘", "⓪", "О", "Ο"],
-        "1": ["𝟣", "𝟙", "①", "І", "Ι", "Ӏ"],
-        "2": ["𝟤", "𝟚", "②", "ƻ"],
-        "3": ["𝟥", "𝟛", "③", "З", "Ɛ"],
-        "4": ["𝟦", "𝟜", "④", "Ч"],
-        "5": ["𝟧", "𝟝", "⑤", "Ѕ"],
-        "6": ["𝟨", "𝟞", "⑥", "б"],
-        "7": ["𝟩", "𝟟", "⑦", "Τ"],
-        "8": ["𝟪", "𝟠", "⑧", "В", "Β"],
-        "9": ["𝟫", "𝟡", "⑨", "Ԍ"]
-      }
+    // Caracteres de formatação Unicode sem largura visual.
+    // U+2060 WORD JOINER é o principal porque não altera a aparência das letras.
+    const invisiveis = {
+      compatibilidade: ["\u2060"],
+      forte: ["\u2060", "\u200B"],
+      maximo: ["\u2060", "\u200B", "\u2063"]
     };
 
-    function escolher(lista, index) {
-      const pos = Math.abs((index + seedVaria) % lista.length);
-      return lista[pos];
+    function hashChar(ch, i) {
+      let h = 2166136261 ^ seedVaria;
+      for (const c of ch) {
+        h ^= c.codePointAt(0);
+        h = Math.imul(h, 16777619);
+      }
+      h ^= i + 0x9e3779b9;
+      h = Math.imul(h, 16777619);
+      return h >>> 0;
+    }
+
+    function ehVisivel(ch) {
+      // Mantém espaços e quebras de linha normais; separa apenas caracteres
+      // que realmente fazem parte do conteúdo visível.
+      return !/\s/u.test(ch);
     }
 
     function converter() {
       const entrada = document.getElementById("entrada").value;
       const modo = document.getElementById("modo").value;
-      const mapa = mapas[modo];
-
+      const pool = invisiveis[modo];
+      const chars = Array.from(entrada);
       let saida = "";
 
-      for (let i = 0; i < entrada.length; i++) {
-        const char = entrada[i];
+      for (let i = 0; i < chars.length; i++) {
+        const atual = chars[i];
+        saida += atual;
 
-        if (mapa[char]) {
-          saida += escolher(mapa[char], i + char.charCodeAt(0));
-        } else {
-          saida += char;
+        if (i >= chars.length - 1) continue;
+
+        const proximo = chars[i + 1];
+        if (!ehVisivel(atual) || !ehVisivel(proximo)) continue;
+
+        const h = hashChar(atual + proximo, i);
+        const sep1 = pool[h % pool.length];
+        saida += sep1;
+
+        // No modo máximo, algumas posições recebem dois controles invisíveis
+        // diferentes. Isso não troca nem deforma nenhuma letra visível.
+        if (modo === "maximo" && (h % 3 === 0)) {
+          const sep2 = pool[(h + 1) % pool.length];
+          saida += sep2;
         }
       }
 
       document.getElementById("saida").value = saida;
-      document.getElementById("entradaCount").textContent = entrada.length + " caracteres";
-      document.getElementById("saidaCount").textContent = [...saida].length + " caracteres";
+      document.getElementById("entradaCount").textContent = chars.length + " caracteres";
+      document.getElementById("saidaCount").textContent = chars.length + " caracteres visíveis";
+      document.getElementById("exemplo").textContent = saida || "Marvel - O Justiceiro (2017)";
     }
 
     function variar() {
@@ -492,7 +276,8 @@
       document.getElementById("entrada").value = "";
       document.getElementById("saida").value = "";
       document.getElementById("entradaCount").textContent = "0 caracteres";
-      document.getElementById("saidaCount").textContent = "0 caracteres";
+      document.getElementById("saidaCount").textContent = "0 caracteres visíveis";
+      document.getElementById("exemplo").textContent = "Marvel - O Justiceiro (2017)";
     }
 
     converter();
