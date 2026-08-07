@@ -1,5 +1,8 @@
 # lo
 
-Conversor de texto sem homóglifos e sem imagem.
+Conversor de texto visualmente discreto para quebrar correspondência literal de palavras em buscas simples.
 
-O texto é armazenado com cada palavra em ordem lógica inversa e controles Unicode bidi para manter a leitura visual na ordem normal.
+- saída continua sendo texto, não imagem;
+- evita o mapa agressivo de Unicode do projeto original;
+- substitui apenas caracteres com aparência muito próxima;
+- possui teste local que avisa se alguma palavra original de 2+ letras ainda ficou literalmente presente no resultado.

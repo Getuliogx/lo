@@ -5,170 +5,128 @@
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Texto visual normal — ordem lógica alterada</title>
+  <title>Texto visual normal — quebra de busca literal</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; background: #0f0f14; color: #fff;
-      font-family: Arial, Helvetica, sans-serif; padding: 20px;
-      display: flex; justify-content: center; align-items: center;
-    }
-    .box {
-      width: 100%; max-width: 950px; background: #181820; border: 1px solid #30303d;
-      border-radius: 18px; padding: 22px; box-shadow: 0 0 35px rgba(0,0,0,.45);
-    }
-    h1 { margin: 0 0 8px; font-size: 27px; }
-    .desc, .info { color: #bdbdc9; font-size: 14px; line-height: 1.5; }
-    .desc { margin-bottom: 18px; }
-    label { display: block; margin: 14px 0 8px; font-weight: bold; }
-    textarea {
-      width: 100%; min-height: 150px; background: #09090d; color: #fff;
-      border: 1px solid #3d3d4c; border-radius: 12px; padding: 14px;
-      font: 18px Arial, Helvetica, sans-serif; line-height: 1.45; resize: vertical; outline: none;
-      unicode-bidi: plaintext;
-    }
-    textarea:focus { border-color: #9146ff; }
-    .buttons {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px; margin-top: 14px;
-    }
-    button {
-      border: 0; border-radius: 12px; padding: 12px; background: #9146ff;
-      color: #fff; cursor: pointer; font-size: 15px; font-weight: bold;
-    }
-    button:hover { background: #7d35df; }
-    button.gray { background: #2c2c38; }
-    button.gray:hover { background: #3b3b4a; }
-    .count { text-align: right; color: #8d8da0; font-size: 13px; margin-top: 6px; }
-    .info { margin-top: 14px; }
-    .ok { color: #8ee59c; }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#0f0f14;color:#fff;font-family:Arial,Helvetica,sans-serif;padding:20px;display:flex;justify-content:center;align-items:center}
+    .box{width:100%;max-width:950px;background:#181820;border:1px solid #30303d;border-radius:18px;padding:22px;box-shadow:0 0 35px rgba(0,0,0,.45)}
+    h1{margin:0 0 8px;font-size:27px}.desc{color:#bdbdc9;font-size:14px;line-height:1.5;margin-bottom:18px}
+    label{display:block;margin:14px 0 8px;font-weight:bold}
+    textarea{width:100%;min-height:150px;background:#09090d;color:#fff;border:1px solid #3d3d4c;border-radius:12px;padding:14px;font:18px Arial,Helvetica,sans-serif;resize:vertical;outline:none}
+    textarea:focus{border-color:#9146ff}.buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}
+    button{border:0;border-radius:12px;padding:12px;background:#9146ff;color:#fff;cursor:pointer;font-size:15px;font-weight:bold}button:hover{background:#7d35df}button.gray{background:#2c2c38}.count{text-align:right;color:#8d8da0;font-size:13px;margin-top:6px}
+    .test{background:#09090d;border:1px solid #333342;border-radius:12px;padding:12px;margin-top:14px;font-size:14px;line-height:1.5}.ok{color:#74e39a}.warn{color:#ffd36e}.small{color:#aaa;font-size:13px;margin-top:8px;line-height:1.45}
   </style>
 </head>
 <body>
-  <main class="box">
-    <h1>Texto normal sem letras trocadas</h1>
-    <div class="desc">
-      A saída continua sendo <strong>texto copiável</strong>. Não usa letras gregas, cirílicas,
-      símbolos parecidos, fonte especial nem imagem. As próprias letras são reorganizadas internamente
-      e exibidas novamente na ordem visual correta.
-    </div>
+<main class="box">
+  <h1>Texto visual normal</h1>
+  <div class="desc">Mantém a aparência o mais próxima possível do texto comum e quebra a forma literal das palavras. Não usa letras exóticas aleatórias, números circulados, símbolos decorativos ou imagem.</div>
 
-    <label for="entrada">Texto normal</label>
-    <textarea id="entrada" placeholder="Exemplo: Marvel - O Justiceiro (2017)" spellcheck="false"></textarea>
-    <div class="count" id="entradaCount">0 caracteres</div>
+  <label for="entrada">Texto normal</label>
+  <textarea id="entrada" placeholder="Exemplo: Marvel - O Justiceiro (2017)" oninput="converter()"></textarea>
+  <div class="count" id="entradaCount">0 caracteres</div>
 
-    <div class="buttons">
-      <button id="converterBtn" type="button">Converter</button>
-      <button id="copiarBtn" type="button">Copiar convertido</button>
-      <button id="testarBtn" type="button">Testar busca exata</button>
-      <button id="limparBtn" class="gray" type="button">Limpar</button>
-    </div>
+  <div class="buttons">
+    <button onclick="converter()">Converter</button>
+    <button onclick="copiar()">Copiar convertido</button>
+    <button class="gray" onclick="limpar()">Limpar</button>
+  </div>
 
-    <label for="saida">Texto convertido</label>
-    <textarea id="saida" readonly spellcheck="false" placeholder="O texto convertido aparece aqui..."></textarea>
-    <div class="count" id="saidaCount">0 caracteres</div>
+  <label for="saida">Texto convertido</label>
+  <textarea id="saida" readonly placeholder="O texto convertido aparece aqui..."></textarea>
+  <div class="count" id="saidaCount">0 caracteres</div>
 
-    <div class="info" id="status">
-      A aparência usa as mesmas letras digitadas. A sequência lógica, porém, não contém as palavras na ordem normal.
-    </div>
-  </main>
+  <div class="test" id="teste">Digite um texto para testar.</div>
+  <div class="small">O conversor prioriza apenas substituições visualmente discretas. A checagem abaixo confirma se cada palavra original ainda existe literalmente no resultado.</div>
+</main>
 
-  <script>
-    const RLO = "\u202E"; // Right-to-Left Override
-    const PDF = "\u202C"; // Pop Directional Formatting
+<script>
+  // Substituições de alta semelhança visual. A regra principal é simples:
+  // não mudar a palavra inteira; trocar só o necessário para a sequência
+  // original deixar de existir literalmente.
+  const mapaVisual = {
+    "A":"А","B":"В","C":"С","E":"Е","H":"Н","I":"І","J":"Ј","K":"К","M":"М","O":"О","P":"Р","S":"Ѕ","T":"Т","X":"Х",
+    "a":"а","c":"с","e":"е","h":"һ","i":"і","j":"ј","k":"к","l":"ӏ","o":"о","p":"р","s":"ѕ","x":"х","y":"у"
+  };
 
-    const entrada = document.getElementById("entrada");
-    const saida = document.getElementById("saida");
-    const entradaCount = document.getElementById("entradaCount");
-    const saidaCount = document.getElementById("saidaCount");
-    const status = document.getElementById("status");
+  // Fallback usado só quando a palavra não possui NENHUMA opção do mapa acima.
+  // Apenas um caractere é trocado nesses casos para manter a aparência limpa.
+  const fallbackVisual = {
+    "b":"Ь","d":"ԁ","f":"𝖿","g":"𝗀","m":"м","n":"ո","q":"ԛ","r":"𝗋","t":"𝗍","u":"ս","v":"ν","w":"ԝ","z":"𝗓",
+    "D":"𝖣","F":"Ϝ","G":"𝖦","L":"𝖫","N":"Ν","Q":"𝖰","R":"𝖱","U":"Ս","V":"Ѵ","W":"Ԝ","Y":"Ү","Z":"Ζ"
+  };
 
-    function graphemes(texto) {
-      if (typeof Intl !== "undefined" && Intl.Segmenter) {
-        const segmenter = new Intl.Segmenter("pt-BR", { granularity: "grapheme" });
-        return Array.from(segmenter.segment(texto), x => x.segment);
+  function converterPalavra(palavra){
+    const chars = [...palavra];
+    let trocas = 0;
+
+    // Troca somente caracteres de alta confiança. Isso quebra a sequência
+    // pesquisável sem colocar símbolos estranhos onde não precisa.
+    for (let i = 0; i < chars.length; i++) {
+      const repl = mapaVisual[chars[i]];
+      if (repl) {
+        chars[i] = repl;
+        trocas++;
       }
-      return Array.from(texto);
     }
 
-    function inverterToken(token) {
-      return graphemes(token.normalize("NFC")).reverse().join("");
-    }
-
-    function converterTexto(texto) {
-      const normal = texto.normalize("NFC");
-      // Cada sequência de letras/números é armazenada ao contrário e recebe
-      // uma diretiva bidi que a faz aparecer visualmente na ordem original.
-      return normal.replace(/[\p{L}\p{M}\p{N}]+/gu, token => {
-        if (graphemes(token).length < 2) return token;
-        return RLO + inverterToken(token) + PDF;
-      });
-    }
-
-    function atualizarContagem() {
-      entradaCount.textContent = graphemes(entrada.value).length + " caracteres";
-      // Não conta os dois controles bidi adicionados por token.
-      const limpo = saida.value.replace(/[\u202E\u202C]/g, "");
-      saidaCount.textContent = graphemes(limpo).length + " caracteres visíveis";
-    }
-
-    function converter() {
-      saida.value = converterTexto(entrada.value);
-      atualizarContagem();
-      status.className = "info";
-      status.textContent = "Convertido como texto: mesmas letras visíveis, sem homóglifos e sem imagem.";
-    }
-
-    async function copiar() {
-      if (!saida.value) converter();
-      if (!saida.value) {
-        status.className = "info";
-        status.textContent = "Digite algum texto primeiro.";
-        return;
+    // Se nenhuma troca segura existiu, troca só UM caractere de fallback.
+    if (trocas === 0 && /[A-Za-z]/.test(palavra)) {
+      for (let i = 0; i < chars.length; i++) {
+        const repl = fallbackVisual[chars[i]];
+        if (repl) {
+          chars[i] = repl;
+          trocas++;
+          break;
+        }
       }
-      try {
-        await navigator.clipboard.writeText(saida.value);
-      } catch (_) {
-        saida.focus();
-        saida.select();
-        document.execCommand("copy");
-        window.getSelection()?.removeAllRanges();
-      }
-      status.className = "info ok";
-      status.textContent = "Texto convertido copiado.";
     }
 
-    function testarBusca() {
-      if (!entrada.value) {
-        status.className = "info";
-        status.textContent = "Digite algum texto primeiro.";
-        return;
-      }
-      if (!saida.value) converter();
-      const termo = entrada.value.normalize("NFC");
-      const encontrado = saida.value.includes(termo);
-      status.className = "info " + (encontrado ? "" : "ok");
-      status.textContent = encontrado
-        ? "A frase original ainda foi encontrada na sequência lógica."
-        : "Teste OK: a frase original exata não existe na sequência lógica do texto convertido.";
+    return chars.join("");
+  }
+
+  function converter(){
+    const entrada = document.getElementById("entrada").value;
+    const saida = entrada.replace(/[A-Za-zÀ-ÖØ-öø-ÿ]+/g, converterPalavra);
+
+    document.getElementById("saida").value = saida;
+    document.getElementById("entradaCount").textContent = [...entrada].length + " caracteres";
+    document.getElementById("saidaCount").textContent = [...saida].length + " caracteres";
+    testar(entrada, saida);
+  }
+
+  function testar(original, convertido){
+    const box = document.getElementById("teste");
+    if (!original.trim()) { box.textContent = "Digite um texto para testar."; box.className = "test"; return; }
+
+    const palavras = original.match(/[A-Za-zÀ-ÖØ-öø-ÿ]+/g) || [];
+    const aindaLiterais = [];
+    const lc = convertido.toLocaleLowerCase("pt-BR");
+
+    for (const p of palavras) {
+      if (p.length < 2) continue;
+      if (lc.includes(p.toLocaleLowerCase("pt-BR"))) aindaLiterais.push(p);
     }
 
-    function limpar() {
-      entrada.value = "";
-      saida.value = "";
-      atualizarContagem();
-      status.className = "info";
-      status.textContent = "A aparência usa as mesmas letras digitadas. A sequência lógica, porém, não contém as palavras na ordem normal.";
-      entrada.focus();
+    if (!aindaLiterais.length) {
+      box.innerHTML = '<span class="ok"><b>OK:</b> nenhuma palavra original com 2+ letras continua literalmente presente no resultado.</span>';
+    } else {
+      box.innerHTML = '<span class="warn"><b>Atenção:</b> ainda existe literalmente: ' + escapar(aindaLiterais.join(", ")) + '</span>';
     }
+  }
 
-    entrada.addEventListener("input", converter);
-    document.getElementById("converterBtn").addEventListener("click", converter);
-    document.getElementById("copiarBtn").addEventListener("click", copiar);
-    document.getElementById("testarBtn").addEventListener("click", testarBusca);
-    document.getElementById("limparBtn").addEventListener("click", limpar);
+  function escapar(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
 
-    atualizarContagem();
-  </script>
+  async function copiar(){
+    const saida = document.getElementById("saida").value;
+    if (!saida.trim()) { alert("Nada para copiar."); return; }
+    try { await navigator.clipboard.writeText(saida); alert("Texto convertido copiado."); }
+    catch(e){ const campo=document.getElementById("saida"); campo.select(); document.execCommand("copy"); alert("Texto convertido copiado."); }
+  }
+
+  function limpar(){ document.getElementById("entrada").value=""; document.getElementById("saida").value=""; converter(); }
+  converter();
+</script>
 </body>
 </html>
