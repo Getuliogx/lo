@@ -2,270 +2,315 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Texto Invisível Forte</title>
-
+  <title>Texto Anti-Busca Ultra</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
       background: #0f0f14;
-      color: white;
+      color: #fff;
       font-family: Arial, Helvetica, sans-serif;
       padding: 20px;
       display: flex;
       justify-content: center;
       align-items: center;
     }
-
     .box {
       width: 100%;
-      max-width: 950px;
+      max-width: 980px;
       background: #181820;
       border: 1px solid #30303d;
       border-radius: 18px;
       padding: 22px;
       box-shadow: 0 0 35px rgba(0,0,0,.45);
     }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 27px;
-    }
-
-    .desc {
-      color: #bdbdc9;
-      font-size: 14px;
-      line-height: 1.5;
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      margin: 14px 0 8px;
-      font-weight: bold;
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 150px;
-      background: #09090d;
-      color: #fff;
-      border: 1px solid #3d3d4c;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 18px;
-      resize: vertical;
-      outline: none;
-    }
-
-    textarea:focus {
-      border-color: #9146ff;
-    }
-
-    select {
+    h1 { margin: 0 0 8px; font-size: 27px; }
+    .desc, .info { color: #bdbdc9; font-size: 14px; line-height: 1.5; }
+    .desc { margin-bottom: 18px; }
+    label { display: block; margin: 14px 0 8px; font-weight: 700; }
+    textarea, select, input {
       width: 100%;
       background: #09090d;
       color: #fff;
       border: 1px solid #3d3d4c;
       border-radius: 12px;
       padding: 12px;
-      font-size: 15px;
       outline: none;
     }
-
+    textarea { min-height: 145px; font-size: 18px; resize: vertical; line-height: 1.45; }
+    textarea:focus, select:focus, input:focus { border-color: #9146ff; }
     .buttons {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 10px;
       margin-top: 14px;
     }
-
     button {
       border: 0;
       border-radius: 12px;
       padding: 12px;
       background: #9146ff;
-      color: white;
+      color: #fff;
       cursor: pointer;
       font-size: 15px;
-      font-weight: bold;
+      font-weight: 700;
     }
-
-    button:hover {
-      background: #7d35df;
-    }
-
-    button.gray {
-      background: #2c2c38;
-    }
-
-    button.gray:hover {
-      background: #3b3b4a;
-    }
-
-    .info {
-      margin-top: 10px;
-      color: #aaa;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-
-    .count {
-      text-align: right;
-      color: #8d8da0;
-      font-size: 13px;
-      margin-top: 6px;
-    }
-
+    button:hover { background: #7d35df; }
+    button.gray { background: #2c2c38; }
+    button.gray:hover { background: #3b3b4a; }
+    .count { text-align: right; color: #8d8da0; font-size: 13px; margin-top: 6px; }
     .preview {
       background: #09090d;
       border: 1px solid #333342;
       border-radius: 12px;
-      padding: 12px;
+      padding: 14px;
       margin-top: 14px;
-      color: #cfcfe6;
-      font-size: 14px;
-      line-height: 1.5;
-      word-break: break-word;
+      overflow: auto;
     }
-
-    .small-title {
-      color: #fff;
-      font-weight: bold;
-      margin-bottom: 6px;
+    .small-title { color: #fff; font-weight: 700; margin-bottom: 8px; }
+    #visualText { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 18px; line-height: 1.45; }
+    .status {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+    .pill {
+      background: #111118;
+      border: 1px solid #30303d;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #cfcfe6;
+      font-size: 13px;
+    }
+    .ok { color: #7fe6a2; font-weight: 700; }
+    .warn { color: #ffd27f; font-weight: 700; }
+    .canvas-tools {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #30303d;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+      align-items: end;
+    }
+    .row label { margin-top: 0; }
+    canvas {
+      display: block;
+      max-width: 100%;
+      margin-top: 12px;
+      border: 1px dashed #3a3a48;
+      border-radius: 10px;
+      background-image:
+        linear-gradient(45deg, #17171e 25%, transparent 25%),
+        linear-gradient(-45deg, #17171e 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #17171e 75%),
+        linear-gradient(-45deg, transparent 75%, #17171e 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+    .mode-note { margin-top: 8px; color: #9b9bad; font-size: 13px; line-height: 1.45; }
+    @media (max-width: 700px) {
+      .row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <main class="box">
-    <h1>Texto Invisível Forte</h1>
-
+    <h1>Texto Anti-Busca Ultra</h1>
     <div class="desc">
-      Mantém todas as letras, números, acentos e símbolos exatamente como foram digitados.
-      A proteção é feita apenas com caracteres Unicode invisíveis entre os caracteres visíveis.
+      Mantém as letras visíveis originais. A saída copiável adiciona várias camadas Unicode invisíveis sem usar letras gregas/cirílicas. Para máxima resistência a busca textual, use também a saída visual em imagem.
     </div>
 
-    <label for="modo">Modo</label>
+    <label for="modo">Força da saída copiável</label>
     <select id="modo" onchange="converter()">
-      <option value="forte">Invisível forte — melhor equilíbrio</option>
-      <option value="maximo">Invisível máximo — mais separadores</option>
-      <option value="compatibilidade">Compatibilidade — usa apenas Word Joiner</option>
+      <option value="ultra" selected>ULTRA — múltiplas camadas invisíveis</option>
+      <option value="forte">FORTE — menos caracteres ocultos</option>
+      <option value="leve">LEVE — maior compatibilidade</option>
     </select>
+    <div class="mode-note">Nenhum modo substitui A por Α, a por а, números circulados ou outras letras parecidas.</div>
 
     <label for="entrada">Texto normal</label>
-    <textarea id="entrada" placeholder="Exemplo: Marvel - O Justiceiro (2017)" oninput="converter()"></textarea>
-    <div class="count" id="entradaCount">0 caracteres</div>
+    <textarea id="entrada" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Exemplo: Marvel - O Justiceiro (2017)" oninput="converter()"></textarea>
+    <div class="count" id="entradaCount">0 caracteres visíveis</div>
 
     <div class="buttons">
       <button onclick="converter()">Converter</button>
-      <button onclick="variar()">Gerar variação</button>
-      <button onclick="copiar()">Copiar convertido</button>
+      <button onclick="variar()">Gerar outra variação</button>
+      <button onclick="copiarTexto()">Copiar texto convertido</button>
       <button class="gray" onclick="limpar()">Limpar</button>
     </div>
 
     <label for="saida">Texto convertido</label>
-    <textarea id="saida" readonly placeholder="O texto convertido aparece aqui..."></textarea>
+    <textarea id="saida" readonly spellcheck="false" placeholder="O texto convertido aparece aqui..."></textarea>
     <div class="count" id="saidaCount">0 caracteres visíveis</div>
 
     <div class="preview">
-      <div class="small-title">Visualização:</div>
-      <span id="exemplo">Marvel - O Justiceiro (2017)</span>
+      <div class="small-title">Comparação visual</div>
+      <div id="visualText">Digite um texto acima.</div>
     </div>
 
-    <div class="info">
-      O texto visível não é trocado por letras gregas/cirílicas. Por isso ele continua com a mesma aparência do original.
+    <div class="status">
+      <div class="pill">Letras visíveis alteradas: <span id="visiveisStatus" class="ok">0</span></div>
+      <div class="pill">Busca literal do original na saída: <span id="literalStatus" class="ok">não encontra</span></div>
+      <div class="pill">Caracteres ocultos inseridos: <span id="hiddenCount">0</span></div>
+    </div>
+
+    <section class="canvas-tools">
+      <div class="small-title">Modo visual — o texto vira pixels</div>
+      <div class="info">Aqui o conteúdo é desenhado em canvas. O texto não fica como nós de texto no DOM, então busca textual comum da página não tem uma sequência para localizar.</div>
+      <div class="row" style="margin-top:12px">
+        <div>
+          <label for="fonte">Fonte</label>
+          <input id="fonte" value="Arial" oninput="desenharCanvas()">
+        </div>
+        <div>
+          <label for="tamanho">Tamanho</label>
+          <input id="tamanho" type="number" min="8" max="160" value="42" oninput="desenharCanvas()">
+        </div>
+        <div>
+          <label for="cor">Cor</label>
+          <input id="cor" type="color" value="#ffffff" oninput="desenharCanvas()">
+        </div>
+      </div>
+      <canvas id="canvas" width="900" height="160" aria-label="Prévia visual"></canvas>
+      <div class="buttons">
+        <button onclick="copiarImagem()">Copiar imagem</button>
+        <button onclick="baixarImagem()">Salvar PNG</button>
+      </div>
+    </section>
+
+    <div class="info" style="margin-top:16px">
+      Observação técnica: se um serviço remover todos os caracteres Unicode ignoráveis antes de indexar, ele pode reconstruir o texto visível. Para conteúdo no seu próprio site, mantenha também o noindex desta página. Para não existir texto pesquisável no DOM, use o modo visual.
     </div>
   </main>
 
   <script>
-    let seedVaria = 0;
+    let seedVaria = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
 
-    // Caracteres de formatação Unicode sem largura visual.
-    // U+2060 WORD JOINER é o principal porque não altera a aparência das letras.
-    const invisiveis = {
-      compatibilidade: ["\u2060"],
-      forte: ["\u2060", "\u200B"],
-      maximo: ["\u2060", "\u200B", "\u2063"]
-    };
+    // Todos abaixo são usados sem substituir os caracteres visíveis originais.
+    const Cf = [
+      "\u2060", // WORD JOINER
+      "\u2061", // FUNCTION APPLICATION
+      "\u2062", // INVISIBLE TIMES
+      "\u2063", // INVISIBLE SEPARATOR
+      "\u2064", // INVISIBLE PLUS
+      "\uFEFF"  // ZERO WIDTH NO-BREAK SPACE
+    ];
+    const CGJ = "\u034F"; // COMBINING GRAPHEME JOINER: sem glifo visível próprio
+    const CANCEL_TAG = String.fromCodePoint(0xE007F);
 
-    function hashChar(ch, i) {
-      let h = 2166136261 ^ seedVaria;
-      for (const c of ch) {
-        h ^= c.codePointAt(0);
-        h = Math.imul(h, 16777619);
+    function tagChar(n) {
+      // TAG SPACE..TAG ~  => U+E0020..U+E007E. Default-ignorable e sem largura.
+      return String.fromCodePoint(0xE0020 + (n % 0x5F));
+    }
+
+    function mix32(x) {
+      x |= 0;
+      x = Math.imul(x ^ (x >>> 16), 0x45d9f3b);
+      x = Math.imul(x ^ (x >>> 16), 0x45d9f3b);
+      return (x ^ (x >>> 16)) >>> 0;
+    }
+
+    function hashText(text) {
+      let h = (2166136261 ^ seedVaria) >>> 0;
+      for (const ch of text) {
+        h ^= ch.codePointAt(0);
+        h = Math.imul(h, 16777619) >>> 0;
       }
-      h ^= i + 0x9e3779b9;
-      h = Math.imul(h, 16777619);
       return h >>> 0;
     }
 
-    function ehVisivel(ch) {
-      // Mantém espaços e quebras de linha normais; separa apenas caracteres
-      // que realmente fazem parte do conteúdo visível.
-      return !/\s/u.test(ch);
+    function segmentar(texto) {
+      if (window.Intl && Intl.Segmenter) {
+        const seg = new Intl.Segmenter("pt-BR", { granularity: "grapheme" });
+        return Array.from(seg.segment(texto), x => x.segment);
+      }
+      return Array.from(texto);
+    }
+
+    function ruido(i, modo, contexto) {
+      const h0 = mix32(hashText(contexto) ^ i ^ seedVaria);
+      const a = Cf[h0 % Cf.length];
+      const b = Cf[(h0 >>> 4) % Cf.length];
+      const c = Cf[(h0 >>> 9) % Cf.length];
+      const t1 = tagChar((h0 >>> 1) % 95);
+      const t2 = tagChar((h0 >>> 8) % 95);
+      const t3 = tagChar((h0 >>> 15) % 95);
+
+      if (modo === "leve") return a;
+      if (modo === "forte") return a + t1 + CGJ + b;
+
+      // ULTRA: duas famílias diferentes de caracteres invisíveis, com tamanho variável.
+      // Não usa ZWJ/ZWNJ para não mexer em ligaturas/emoji e não usa ZWSP para não criar quebra visual.
+      let s = a + t1 + CGJ + b + t2;
+      if (h0 & 1) s += c;
+      if (h0 & 2) s += t3;
+      if (h0 & 4) s += CANCEL_TAG;
+      return s;
+    }
+
+    function ehQuebra(g) {
+      return g === "\n" || g === "\r";
     }
 
     function converter() {
       const entrada = document.getElementById("entrada").value;
       const modo = document.getElementById("modo").value;
-      const pool = invisiveis[modo];
-      const chars = Array.from(entrada);
+      const partes = segmentar(entrada);
       let saida = "";
+      let ocultos = 0;
 
-      for (let i = 0; i < chars.length; i++) {
-        const atual = chars[i];
+      for (let i = 0; i < partes.length; i++) {
+        const atual = partes[i];
         saida += atual;
+        if (i === partes.length - 1 || ehQuebra(atual) || ehQuebra(partes[i + 1])) continue;
 
-        if (i >= chars.length - 1) continue;
-
-        const proximo = chars[i + 1];
-        if (!ehVisivel(atual) || !ehVisivel(proximo)) continue;
-
-        const h = hashChar(atual + proximo, i);
-        const sep1 = pool[h % pool.length];
-        saida += sep1;
-
-        // No modo máximo, algumas posições recebem dois controles invisíveis
-        // diferentes. Isso não troca nem deforma nenhuma letra visível.
-        if (modo === "maximo" && (h % 3 === 0)) {
-          const sep2 = pool[(h + 1) % pool.length];
-          saida += sep2;
-        }
+        const r = ruido(i, modo, atual + partes[i + 1]);
+        saida += r;
+        ocultos += Array.from(r).length;
       }
 
       document.getElementById("saida").value = saida;
-      document.getElementById("entradaCount").textContent = chars.length + " caracteres";
-      document.getElementById("saidaCount").textContent = chars.length + " caracteres visíveis";
-      document.getElementById("exemplo").textContent = saida || "Marvel - O Justiceiro (2017)";
+      document.getElementById("entradaCount").textContent = partes.length + " caracteres/graphemes visíveis";
+      document.getElementById("saidaCount").textContent = partes.length + " caracteres/graphemes visíveis";
+      document.getElementById("hiddenCount").textContent = ocultos;
+
+      // Prévia com a própria saída: se os controles forem realmente invisíveis no navegador,
+      // ela deve ficar visualmente igual à entrada.
+      document.getElementById("visualText").textContent = saida || "Digite um texto acima.";
+
+      const literal = entrada.length >= 2 && saida.includes(entrada);
+      document.getElementById("literalStatus").textContent = entrada.length < 2 ? "—" : (literal ? "ENCONTRA" : "não encontra");
+      document.getElementById("literalStatus").className = literal ? "warn" : "ok";
+      document.getElementById("visiveisStatus").textContent = "0";
+      document.getElementById("visiveisStatus").className = "ok";
+
+      desenharCanvas();
     }
 
     function variar() {
-      seedVaria++;
+      seedVaria = mix32(seedVaria + 0x9e3779b9 + Date.now());
       converter();
     }
 
-    async function copiar() {
+    async function copiarTexto() {
       const saida = document.getElementById("saida").value;
-
-      if (!saida.trim()) {
-        alert("Nada para copiar.");
-        return;
-      }
-
+      if (!saida) return alert("Nada para copiar.");
       try {
         await navigator.clipboard.writeText(saida);
         alert("Texto convertido copiado.");
       } catch (e) {
         const campo = document.getElementById("saida");
+        campo.focus();
         campo.select();
         document.execCommand("copy");
         alert("Texto convertido copiado.");
@@ -275,11 +320,91 @@
     function limpar() {
       document.getElementById("entrada").value = "";
       document.getElementById("saida").value = "";
-      document.getElementById("entradaCount").textContent = "0 caracteres";
-      document.getElementById("saidaCount").textContent = "0 caracteres visíveis";
-      document.getElementById("exemplo").textContent = "Marvel - O Justiceiro (2017)";
+      converter();
     }
 
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const linhasFinais = [];
+      const paragrafos = text.split(/\r?\n/);
+      for (const p of paragrafos) {
+        if (!p) { linhasFinais.push(""); continue; }
+        const palavras = p.split(/(\s+)/);
+        let linha = "";
+        for (const palavra of palavras) {
+          const teste = linha + palavra;
+          if (linha && ctx.measureText(teste).width > maxWidth) {
+            linhasFinais.push(linha.replace(/\s+$/, ""));
+            linha = palavra.replace(/^\s+/, "");
+          } else {
+            linha = teste;
+          }
+        }
+        linhasFinais.push(linha);
+      }
+      return linhasFinais.length ? linhasFinais : [""];
+    }
+
+    function desenharCanvas() {
+      const text = document.getElementById("entrada").value || "Marvel - O Justiceiro (2017)";
+      const fonte = (document.getElementById("fonte").value || "Arial").replace(/[\"']/g, "");
+      const size = Math.max(8, Math.min(160, Number(document.getElementById("tamanho").value) || 42));
+      const cor = document.getElementById("cor").value || "#ffffff";
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      const cssW = 900;
+      const padding = 24;
+      const lineH = Math.ceil(size * 1.28);
+
+      ctx.font = `${size}px ${fonte}`;
+      const probe = wrapCanvasLines(ctx, text, cssW - padding * 2);
+      const cssH = Math.max(100, padding * 2 + probe.length * lineH);
+
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      canvas.style.width = cssW + "px";
+      canvas.style.height = cssH + "px";
+
+      const c = canvas.getContext("2d");
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.clearRect(0, 0, cssW, cssH);
+      c.font = `${size}px ${fonte}`;
+      c.textBaseline = "top";
+      c.fillStyle = cor;
+      const lines = wrapCanvasLines(c, text, cssW - padding * 2);
+      lines.forEach((line, idx) => c.fillText(line, padding, padding + idx * lineH));
+    }
+
+    async function canvasBlob() {
+      const canvas = document.getElementById("canvas");
+      return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    }
+
+    async function copiarImagem() {
+      try {
+        const blob = await canvasBlob();
+        if (!blob || !window.ClipboardItem) throw new Error("ClipboardItem indisponível");
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        alert("Imagem copiada.");
+      } catch (e) {
+        alert("Seu navegador não permitiu copiar a imagem diretamente. Use Salvar PNG.");
+      }
+    }
+
+    async function baixarImagem() {
+      const blob = await canvasBlob();
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "texto-visual.png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    window.addEventListener("resize", desenharCanvas);
     converter();
   </script>
 </body>
