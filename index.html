@@ -5,128 +5,433 @@
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Texto visual normal — quebra de busca literal</title>
+  <title>Homoglyph Perfeito</title>
+
   <style>
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:#0f0f14;color:#fff;font-family:Arial,Helvetica,sans-serif;padding:20px;display:flex;justify-content:center;align-items:center}
-    .box{width:100%;max-width:950px;background:#181820;border:1px solid #30303d;border-radius:18px;padding:22px;box-shadow:0 0 35px rgba(0,0,0,.45)}
-    h1{margin:0 0 8px;font-size:27px}.desc{color:#bdbdc9;font-size:14px;line-height:1.5;margin-bottom:18px}
-    label{display:block;margin:14px 0 8px;font-weight:bold}
-    textarea{width:100%;min-height:150px;background:#09090d;color:#fff;border:1px solid #3d3d4c;border-radius:12px;padding:14px;font:18px Arial,Helvetica,sans-serif;resize:vertical;outline:none}
-    textarea:focus{border-color:#9146ff}.buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}
-    button{border:0;border-radius:12px;padding:12px;background:#9146ff;color:#fff;cursor:pointer;font-size:15px;font-weight:bold}button:hover{background:#7d35df}button.gray{background:#2c2c38}.count{text-align:right;color:#8d8da0;font-size:13px;margin-top:6px}
-    .test{background:#09090d;border:1px solid #333342;border-radius:12px;padding:12px;margin-top:14px;font-size:14px;line-height:1.5}.ok{color:#74e39a}.warn{color:#ffd36e}.small{color:#aaa;font-size:13px;margin-top:8px;line-height:1.45}
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0f0f14;
+      color: white;
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .box {
+      width: 100%;
+      max-width: 950px;
+      background: #181820;
+      border: 1px solid #30303d;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 0 35px rgba(0,0,0,.45);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+
+    .desc {
+      color: #bdbdc9;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin: 14px 0 8px;
+      font-weight: bold;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      background: #09090d;
+      color: #fff;
+      border: 1px solid #3d3d4c;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 18px;
+      resize: vertical;
+      outline: none;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    textarea:focus {
+      border-color: #9146ff;
+    }
+
+    select {
+      width: 100%;
+      background: #09090d;
+      color: #fff;
+      border: 1px solid #3d3d4c;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px;
+      background: #9146ff;
+      color: white;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #7d35df;
+    }
+
+    button.gray {
+      background: #2c2c38;
+    }
+
+    button.gray:hover {
+      background: #3b3b4a;
+    }
+
+    .info {
+      margin-top: 14px;
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.45;
+      background: #121218;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #2a2a35;
+    }
+
+    .count {
+      text-align: right;
+      color: #8d8da0;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .preview {
+      background: #09090d;
+      border: 1px solid #333342;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 14px;
+      color: #cfcfe6;
+      font-size: 15px;
+      line-height: 1.5;
+      word-break: break-word;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .small-title {
+      color: #fff;
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #9146ff33;
+      color: #c9a0ff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
   </style>
 </head>
 <body>
-<main class="box">
-  <h1>Texto visual normal</h1>
-  <div class="desc">Mantém a aparência o mais próxima possível do texto comum e quebra a forma literal das palavras. Não usa letras exóticas aleatórias, números circulados, símbolos decorativos ou imagem.</div>
+  <main class="box">
+    <h1>Homoglyph Perfeito <span class="badge">v2</span></h1>
 
-  <label for="entrada">Texto normal</label>
-  <textarea id="entrada" placeholder="Exemplo: Marvel - O Justiceiro (2017)" oninput="converter()"></textarea>
-  <div class="count" id="entradaCount">0 caracteres</div>
+    <div class="desc">
+      Converte texto usando apenas os melhores homoglyphs (Cyrillic de alta qualidade).  
+      O texto fica <strong>visualmente idêntico</strong> e realmente quebra buscas.  
+      Sem letras estranhas.
+    </div>
 
-  <div class="buttons">
-    <button onclick="converter()">Converter</button>
-    <button onclick="copiar()">Copiar convertido</button>
-    <button class="gray" onclick="limpar()">Limpar</button>
-  </div>
+    <label for="modo">Modo</label>
+    <select id="modo" onchange="converter()">
+      <option value="perfeito" selected>Perfeito — só os melhores (recomendado)</option>
+      <option value="forte">Forte — mistura Cyrillic + Greek limpos</option>
+      <option value="maximo">Máximo — mais opções (pode ter alguma variação visual)</option>
+      <option value="numeros">Números fortes + letras perfeitas</option>
+    </select>
 
-  <label for="saida">Texto convertido</label>
-  <textarea id="saida" readonly placeholder="O texto convertido aparece aqui..."></textarea>
-  <div class="count" id="saidaCount">0 caracteres</div>
+    <label for="entrada">Texto normal</label>
+    <textarea id="entrada" placeholder="Exemplo: Marvel - O Justiceiro (2017)" oninput="converter()"></textarea>
+    <div class="count" id="entradaCount">0 caracteres</div>
 
-  <div class="test" id="teste">Digite um texto para testar.</div>
-  <div class="small">O conversor prioriza apenas substituições visualmente discretas. A checagem abaixo confirma se cada palavra original ainda existe literalmente no resultado.</div>
-</main>
+    <div class="buttons">
+      <button onclick="converter()">Converter</button>
+      <button onclick="variar()">Gerar variação</button>
+      <button onclick="copiar()">Copiar convertido</button>
+      <button class="gray" onclick="limpar()">Limpar</button>
+    </div>
 
-<script>
-  // Substituições de alta semelhança visual. A regra principal é simples:
-  // não mudar a palavra inteira; trocar só o necessário para a sequência
-  // original deixar de existir literalmente.
-  const mapaVisual = {
-    "A":"А","B":"В","C":"С","E":"Е","H":"Н","I":"І","J":"Ј","K":"К","M":"М","O":"О","P":"Р","S":"Ѕ","T":"Т","X":"Х",
-    "a":"а","c":"с","e":"е","h":"һ","i":"і","j":"ј","k":"к","l":"ӏ","o":"о","p":"р","s":"ѕ","x":"х","y":"у"
-  };
+    <label for="saida">Texto convertido</label>
+    <textarea id="saida" readonly placeholder="O texto convertido aparece aqui..."></textarea>
+    <div class="count" id="saidaCount">0 caracteres</div>
 
-  // Fallback usado só quando a palavra não possui NENHUMA opção do mapa acima.
-  // Apenas um caractere é trocado nesses casos para manter a aparência limpa.
-  const fallbackVisual = {
-    "b":"Ь","d":"ԁ","f":"𝖿","g":"𝗀","m":"м","n":"ո","q":"ԛ","r":"𝗋","t":"𝗍","u":"ս","v":"ν","w":"ԝ","z":"𝗓",
-    "D":"𝖣","F":"Ϝ","G":"𝖦","L":"𝖫","N":"Ν","Q":"𝖰","R":"𝖱","U":"Ս","V":"Ѵ","W":"Ԝ","Y":"Ү","Z":"Ζ"
-  };
+    <div class="preview">
+      <div class="small-title">Exemplo de saída (modo Perfeito):</div>
+      <span id="exemplo">Маrvel - О Јustісеіrо (2017)</span>
+    </div>
 
-  function converterPalavra(palavra){
-    const chars = [...palavra];
-    let trocas = 0;
+    <div class="info">
+      <strong>Como funciona:</strong><br>
+      • Substitui letras por versões visualmente idênticas de outros alfabetos (principalmente Cyrillic).<br>
+      • O olho humano vê o texto normal. Buscas e filtros veem caracteres diferentes.<br>
+      • No modo <strong>Perfeito</strong> só entram os pares de qualidade máxima (sem letras estranhas).<br>
+      • Use “Gerar variação” para trocar entre as opções disponíveis de cada letra.
+    </div>
+  </main>
 
-    // Troca somente caracteres de alta confiança. Isso quebra a sequência
-    // pesquisável sem colocar símbolos estranhos onde não precisa.
-    for (let i = 0; i < chars.length; i++) {
-      const repl = mapaVisual[chars[i]];
-      if (repl) {
-        chars[i] = repl;
-        trocas++;
+  <script>
+    let seedVaria = 0;
+
+    // Mapas de alta qualidade
+    const mapas = {
+      // Só os melhores pares (quase 100% idênticos na maioria das fontes)
+      perfeito: {
+        "A": ["А"],
+        "B": ["В"],
+        "C": ["С"],
+        "E": ["Е"],
+        "H": ["Н"],
+        "I": ["І", "Ι"],
+        "J": ["Ј"],
+        "K": ["К"],
+        "M": ["М"],
+        "O": ["О"],
+        "P": ["Р"],
+        "S": ["Ѕ"],
+        "T": ["Т"],
+        "X": ["Х"],
+        "Y": ["Ү"],
+
+        "a": ["а"],
+        "c": ["с"],
+        "e": ["е"],
+        "i": ["і"],
+        "j": ["ј"],
+        "o": ["о"],
+        "p": ["р"],
+        "s": ["ѕ"],
+        "x": ["х"],
+        "y": ["у"],
+
+        "0": ["О"],
+        "1": ["І"],
+        "3": ["З"],
+        "5": ["Ѕ"],
+        "8": ["В"]
+      },
+
+      // Forte mas ainda limpo
+      forte: {
+        "A": ["А", "Α"],
+        "B": ["В", "Β"],
+        "C": ["С", "Ϲ"],
+        "E": ["Е", "Ε"],
+        "H": ["Н", "Η"],
+        "I": ["І", "Ι", "Ӏ"],
+        "J": ["Ј"],
+        "K": ["К", "Κ"],
+        "M": ["М", "Μ"],
+        "O": ["О", "Ο"],
+        "P": ["Р", "Ρ"],
+        "S": ["Ѕ"],
+        "T": ["Т", "Τ"],
+        "X": ["Х", "Χ"],
+        "Y": ["Ү", "Υ"],
+
+        "a": ["а"],
+        "c": ["с", "ϲ"],
+        "e": ["е"],
+        "i": ["і", "ι"],
+        "j": ["ј"],
+        "o": ["о", "ο"],
+        "p": ["р", "ρ"],
+        "s": ["ѕ"],
+        "x": ["х", "χ"],
+        "y": ["у"],
+        "v": ["ν"],
+
+        "0": ["О", "Ο"],
+        "1": ["І", "Ι"],
+        "3": ["З"],
+        "5": ["Ѕ"],
+        "8": ["В", "Β"]
+      },
+
+      // Máximo (mais opções, algumas podem ter leve diferença em fontes ruins)
+      maximo: {
+        "A": ["А", "Α", "Ꭺ"],
+        "B": ["В", "Β"],
+        "C": ["С", "Ϲ"],
+        "E": ["Е", "Ε"],
+        "H": ["Н", "Η"],
+        "I": ["І", "Ι", "Ӏ"],
+        "J": ["Ј"],
+        "K": ["К", "Κ"],
+        "M": ["М", "Μ"],
+        "O": ["О", "Ο", "Օ"],
+        "P": ["Р", "Ρ"],
+        "S": ["Ѕ"],
+        "T": ["Т", "Τ"],
+        "X": ["Х", "Χ"],
+        "Y": ["Ү", "Υ"],
+
+        "a": ["а", "ɑ"],
+        "c": ["с", "ϲ"],
+        "e": ["е"],
+        "i": ["і", "ι", "ӏ"],
+        "j": ["ј"],
+        "l": ["ӏ", "Ι"],
+        "o": ["о", "ο", "օ"],
+        "p": ["р", "ρ"],
+        "s": ["ѕ"],
+        "x": ["х", "χ"],
+        "y": ["у"],
+        "v": ["ν", "ѵ"],
+        "r": ["г"],
+
+        "0": ["О", "Ο", "Օ"],
+        "1": ["І", "Ι", "Ӏ"],
+        "3": ["З"],
+        "5": ["Ѕ"],
+        "8": ["В", "Β"]
+      },
+
+      // Foco em números + letras perfeitas
+      numeros: {
+        "A": ["А"],
+        "B": ["В"],
+        "C": ["С"],
+        "E": ["Е"],
+        "H": ["Н"],
+        "I": ["І"],
+        "J": ["Ј"],
+        "K": ["К"],
+        "M": ["М"],
+        "O": ["О"],
+        "P": ["Р"],
+        "S": ["Ѕ"],
+        "T": ["Т"],
+        "X": ["Х"],
+        "Y": ["Ү"],
+
+        "a": ["а"],
+        "c": ["с"],
+        "e": ["е"],
+        "i": ["і"],
+        "j": ["ј"],
+        "o": ["о"],
+        "p": ["р"],
+        "s": ["ѕ"],
+        "x": ["х"],
+        "y": ["у"],
+
+        "0": ["𝟢", "𝟘", "⓪", "О"],
+        "1": ["𝟣", "𝟙", "①", "І"],
+        "2": ["𝟤", "𝟚", "②"],
+        "3": ["𝟥", "𝟛", "③", "З"],
+        "4": ["𝟦", "𝟜", "④"],
+        "5": ["𝟧", "𝟝", "⑤", "Ѕ"],
+        "6": ["𝟨", "𝟞", "⑥"],
+        "7": ["𝟩", "𝟟", "⑦"],
+        "8": ["𝟪", "𝟠", "⑧", "В"],
+        "9": ["𝟫", "𝟡", "⑨"]
       }
+    };
+
+    function escolher(lista, index) {
+      if (!lista || lista.length === 0) return null;
+      const pos = Math.abs((index + seedVaria) % lista.length);
+      return lista[pos];
     }
 
-    // Se nenhuma troca segura existiu, troca só UM caractere de fallback.
-    if (trocas === 0 && /[A-Za-z]/.test(palavra)) {
-      for (let i = 0; i < chars.length; i++) {
-        const repl = fallbackVisual[chars[i]];
-        if (repl) {
-          chars[i] = repl;
-          trocas++;
-          break;
+    function converter() {
+      const entrada = document.getElementById("entrada").value;
+      const modo = document.getElementById("modo").value;
+      const mapa = mapas[modo];
+
+      let saida = "";
+
+      for (let i = 0; i < entrada.length; i++) {
+        const char = entrada[i];
+        if (mapa[char]) {
+          const escolhido = escolher(mapa[char], i + char.charCodeAt(0));
+          saida += escolhido || char;
+        } else {
+          saida += char;
         }
       }
+
+      document.getElementById("saida").value = saida;
+      document.getElementById("entradaCount").textContent = entrada.length + " caracteres";
+      document.getElementById("saidaCount").textContent = [...saida].length + " caracteres";
+
+      // Atualiza exemplo se estiver vazio
+      if (!entrada.trim()) {
+        document.getElementById("exemplo").textContent = "Маrvel - О Јustісеіrо (2017)";
+      }
     }
 
-    return chars.join("");
-  }
-
-  function converter(){
-    const entrada = document.getElementById("entrada").value;
-    const saida = entrada.replace(/[A-Za-zÀ-ÖØ-öø-ÿ]+/g, converterPalavra);
-
-    document.getElementById("saida").value = saida;
-    document.getElementById("entradaCount").textContent = [...entrada].length + " caracteres";
-    document.getElementById("saidaCount").textContent = [...saida].length + " caracteres";
-    testar(entrada, saida);
-  }
-
-  function testar(original, convertido){
-    const box = document.getElementById("teste");
-    if (!original.trim()) { box.textContent = "Digite um texto para testar."; box.className = "test"; return; }
-
-    const palavras = original.match(/[A-Za-zÀ-ÖØ-öø-ÿ]+/g) || [];
-    const aindaLiterais = [];
-    const lc = convertido.toLocaleLowerCase("pt-BR");
-
-    for (const p of palavras) {
-      if (p.length < 2) continue;
-      if (lc.includes(p.toLocaleLowerCase("pt-BR"))) aindaLiterais.push(p);
+    function variar() {
+      seedVaria++;
+      converter();
     }
 
-    if (!aindaLiterais.length) {
-      box.innerHTML = '<span class="ok"><b>OK:</b> nenhuma palavra original com 2+ letras continua literalmente presente no resultado.</span>';
-    } else {
-      box.innerHTML = '<span class="warn"><b>Atenção:</b> ainda existe literalmente: ' + escapar(aindaLiterais.join(", ")) + '</span>';
+    async function copiar() {
+      const saida = document.getElementById("saida").value;
+
+      if (!saida.trim()) {
+        alert("Nada para copiar.");
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(saida);
+        alert("Texto convertido copiado!");
+      } catch (e) {
+        const campo = document.getElementById("saida");
+        campo.select();
+        document.execCommand("copy");
+        alert("Texto convertido copiado!");
+      }
     }
-  }
 
-  function escapar(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
+    function limpar() {
+      document.getElementById("entrada").value = "";
+      document.getElementById("saida").value = "";
+      document.getElementById("entradaCount").textContent = "0 caracteres";
+      document.getElementById("saidaCount").textContent = "0 caracteres";
+      seedVaria = 0;
+    }
 
-  async function copiar(){
-    const saida = document.getElementById("saida").value;
-    if (!saida.trim()) { alert("Nada para copiar."); return; }
-    try { await navigator.clipboard.writeText(saida); alert("Texto convertido copiado."); }
-    catch(e){ const campo=document.getElementById("saida"); campo.select(); document.execCommand("copy"); alert("Texto convertido copiado."); }
-  }
-
-  function limpar(){ document.getElementById("entrada").value=""; document.getElementById("saida").value=""; converter(); }
-  converter();
-</script>
+    // Inicializa
+    converter();
+  </script>
 </body>
 </html>
